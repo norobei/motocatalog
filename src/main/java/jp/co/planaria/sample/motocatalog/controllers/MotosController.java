@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import jp.co.planaria.sample.motocatalog.bean.Brand;
 import jp.co.planaria.sample.motocatalog.bean.Motorcycle;
+import lombok.extern.slf4j.Slf4j;
 
 @Controller
+@Slf4j
 public class MotosController {
 
   @GetMapping("/hello")
@@ -39,6 +41,8 @@ public class MotosController {
     model.addAttribute("param", param);
     model.addAttribute("brands", brands);
     model.addAttribute("motos", motos);
+
+    log.debug("motos: {}" + motos);
     return "moto_list";
   }
 
