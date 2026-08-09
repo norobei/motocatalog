@@ -36,11 +36,7 @@
         <div class="mb-3">
           <label for="brand" class="form-label">バイクメーカー</label>
           <select class="form-select" aria-label="Default select example" id="brand">
-
-            <option selected>Honda</option>
-            <option value="1">Kawaski</option>
-            <option value="2">Yamaho</option>
-            <option value="3">Suzuki</option>
+            <option th:each="brand: ${brands}" th:text="${brand.brandName}"th:value="${brand.brandId}"></option>
           </select>
         </div>
       </div>
@@ -67,20 +63,20 @@
             <tr>
               <th scope="col">No.</th>
               <th scope="col">メーカー</th>
-              <th scope="col">社名</th>
+              <th scope="col">車名</th>
               <th scope="col">エンジン</th>
               <th scope="col">価格</th>
               <th scope="col">コメント</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">1</th>
-              <td>Kawasaki</td>
-              <td>Z900005</td>
-              <td>4機関</td>
-              <td>1500000</td>
-              <td>かっこいい</td>
+            <tr th:each="moto : ${motos}" th:object="${moto}">
+              <th th:text="*{motoNo}" scope="row"></th>
+              <td th:text="*{brand.brandName}"></td>
+              <td th:text="*{motoName}"></td>
+              <td th:text="*{cooling}"></td>
+              <td th:text="*{price}"></td>
+              <td th:text="*{comment}"></td>
             </tr>
           </tbody>
         </table>
