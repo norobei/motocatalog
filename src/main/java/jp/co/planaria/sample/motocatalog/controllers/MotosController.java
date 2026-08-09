@@ -14,4 +14,9 @@ public class MotosController {
       return "test";
   }
 
+  @GetMapping("path")
+  public String getMethodName(@RequestParam String param) {
+      return new String();
+  }
+  
 }
