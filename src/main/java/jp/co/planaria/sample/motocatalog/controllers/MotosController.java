@@ -8,8 +8,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import jp.co.planaria.sample.motocatalog.bean.Brand;
-import jp.co.planaria.sample.motocatalog.bean.Motorcycle;
+import jp.co.planaria.sample.motocatalog.beans.Brand;
+import jp.co.planaria.sample.motocatalog.beans.Motorcycle;
 import lombok.extern.slf4j.Slf4j;
 
 @Controller

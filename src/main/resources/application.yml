@@ -1,4 +1,12 @@
-spring.application.name: motocatalog
+spring:
+  datasource:
+    url: "jdbc:mysql://localhost:3306/motocatalogdb"
+    username: develop
+    password: develop
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
 logging:
   level:
     root: info
