@@ -21,6 +21,13 @@ public class MotosServiceTest {
   void バイク情報を全検索できる(){
     List<Motorcycle> motos = service.getMotos();
     assertThat(motos.size()).isEqualTo(2);
+    //検索結果の各項目の確認
+    Motorcycle moto = motos.get(0); //一件目
+    assertThat(moto.getMotoNo()).isEqualTo(1);
+    assertThat(moto.getMotoName()).isEqualTo("GB350");
+    assertThat(moto.getPrice()).isEqualTo(550000);
+
+
   }
 
   @Test
