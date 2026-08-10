@@ -3,6 +3,7 @@ package jp.co.planaria.sample.motocatalog.controllers;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,11 +11,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import jp.co.planaria.sample.motocatalog.beans.Brand;
 import jp.co.planaria.sample.motocatalog.beans.Motorcycle;
+import jp.co.planaria.sample.motocatalog.services.MotosService;
 import lombok.extern.slf4j.Slf4j;
 
 @Controller
 @Slf4j
 public class MotosController {
+
+  @Autowired
+  MotosService service;
 
   @GetMapping("/hello")
   public String hello(@RequestParam(name = "name", required = false, defaultValue = "World") String name, Model model) {
@@ -27,10 +32,11 @@ public class MotosController {
     
     //ブランド
     List<Brand> brands = new ArrayList<>();
-    brands.add(new Brand("01","HONDA"));
-    brands.add(new Brand("02","KAWASAKI"));
-    brands.add(new Brand("03","YAMAHA"));
-    brands.add(new Brand("04","SUZUKI"));
+    brands = service.getBrands();
+    // brands.add(new Brand("01","HONDA"));
+    // brands.add(new Brand("02","KAWASAKI"));
+    // brands.add(new Brand("03","YAMAHA"));
+    // brands.add(new Brand("04","SUZUKI"));
     
     //バイク
     List<Motorcycle> motos = new ArrayList<>();
