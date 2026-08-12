@@ -33,16 +33,13 @@ public class MotosController {
     //ブランド
     List<Brand> brands = new ArrayList<>();
     brands = service.getBrands();
-    // brands.add(new Brand("01","HONDA"));
-    // brands.add(new Brand("02","KAWASAKI"));
-    // brands.add(new Brand("03","YAMAHA"));
-    // brands.add(new Brand("04","SUZUKI"));
     
     //バイク
     List<Motorcycle> motos = new ArrayList<>();
-    motos.add(new Motorcycle(1,"CBJ50",800,1,"空冷",500000,"いい音",new Brand("01","HONDA"),1,null,null));
-    motos.add(new Motorcycle(2,"ninja",800,1,"水冷",500000,"すいすい",new Brand("02","KAWASAKI"),1,null,null));
-    motos.add(new Motorcycle(3,"Z002 CAFE",800,1,"水冷",1300000,"めっちゃかっこいい",new Brand("02","KAWASAKI"),1,null,null));
+      // motos.add(new Motorcycle(1,"CBJ50",800,1,"空冷",500000,"いい音",new Brand("01","HONDA"),1,null,null));
+      // motos.add(new Motorcycle(2,"ninja",800,1,"水冷",500000,"すいすい",new Brand("02","KAWASAKI"),1,null,null));
+      // motos.add(new Motorcycle(3,"Z002 CAFE",800,1,"水冷",1300000,"めっちゃかっこいい",new Brand("02","KAWASAKI"),1,null,null));
+      motos = service.getMotos();
 
     model.addAttribute("param", param);
     model.addAttribute("brands", brands);

@@ -26,6 +26,7 @@ public class MotosServiceTest {
     assertThat(moto.getMotoNo()).isEqualTo(1);
     assertThat(moto.getMotoName()).isEqualTo("GB350");
     assertThat(moto.getPrice()).isEqualTo(550000);
+    assertThat(moto.getBrand().getBrandName()).isEqualTo("Honda");
 
 
   }
